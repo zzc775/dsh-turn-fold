@@ -1,0 +1,66 @@
+{
+  "name": "TurnFold",
+  "description": "Per-request turn-cost folding, placed after whichever compressor is live.",
+  "settings": {
+    "title": "TurnFold",
+    "enabled": {
+      "label": "Enable folding",
+      "description": "Fold completed conversation chains into original-text archive fragments, once per request."
+    },
+    "placement": {
+      "label": "Placement",
+      "description": "Automatic picks the end of the live compressor pipeline; bili always forces egress.",
+      "options": {
+        "auto": "Automatic",
+        "stream": "Stream (llm/stream)",
+        "egress": "Egress (bili egressTransforms)",
+        "off": "Off"
+      }
+    },
+    "keepRecentUnits": {
+      "label": "Keep recent turns",
+      "description": "Complete recent turns retained verbatim, including their encrypted reasoning replay."
+    },
+    "foldCompletedReplay": {
+      "label": "Archive old reasoning turns",
+      "description": "Allowed upstream origins only: at egress, archive visible text from old turns without replaying their encrypted reasoning. Recent turns and the local original session remain intact."
+    },
+    "replayUpstreamOrigins": {
+      "label": "Allowed upstream origins for replay archival",
+      "description": "HTTP(S) origins without paths, credentials, queries or fragments. An empty list never archives encrypted replay."
+    },
+    "overhead": {
+      "label": "Allowed growth",
+      "description": "Refuse a fold that grows the request payload beyond this fraction."
+    },
+    "retryOnLimitError": {
+      "label": "Retry on turn limit",
+      "description": "Stream placement only: deepen the fold and retry after a turn-limit error."
+    },
+    "maxLimitRetries": {
+      "label": "Retry attempts",
+      "description": "Extra attempts for the same request after a turn-limit error."
+    },
+    "diagnostics": {
+      "label": "Keep diagnostics",
+      "description": "Up to 40 in-memory records with counts and labels only — never message text."
+    }
+  },
+  "status": {
+    "title": "TurnFold status",
+    "placement": "Placement",
+    "reason": "Reason",
+    "internal": "Internal compaction",
+    "bili": "billion-context",
+    "registered": "Egress registered",
+    "counts": "Recorded events",
+    "none": "No events yet",
+    "loading": "Loading status…",
+    "unavailable": "Status unavailable: check that the plugin is enabled and its status route is reachable.",
+    "registration": "Egress registration",
+    "registrationCode": "Registration code",
+    "unknown": "not probed",
+    "enabled": "yes",
+    "disabled": "no"
+  }
+}

@@ -1,0 +1,15 @@
+# TurnFold v2 — per-request turn-cost folding.
+#
+# No provider selection is needed: placement is decided per request from which
+# compressor is actually live, so this row works unconfigured.
+- insert:
+    - id: turn-fold
+      name: dsh-turn-fold
+      config:
+        enabled: true
+        placement: ''
+        keepRecentUnits: 12
+        overhead: 0.02
+        retryOnLimitError: true
+        maxLimitRetries: 2
+        diagnostics: true

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-turn-fold",
+  "version": "2.7.0",
+  "type": "module",
+  "description": "TurnFold: per-request turn-cost folding for DeepSeek Harness, placed after any compressor so session anchors and checkpoints stay intact.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/zzc775/dsh-turn-fold.git" },
+  "homepage": "https://github.com/zzc775/dsh-turn-fold#readme",
+  "bugs": { "url": "https://github.com/zzc775/dsh-turn-fold/issues" },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "conversation",
+    "history",
+    "turn-folding",
+    "context"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./egress": "./placement/egress.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./client": "./client.js"
+  },
+  "files": [
+    "*.js",
+    "core",
+    "protocol",
+    "placement",
+    "adapters",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "icon.svg",
+    "locale",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node scripts/bundle-egress.mjs",
+    "test": "node --test --test-isolation=none \"test/*.test.mjs\"",
+    "check": "node scripts/check.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

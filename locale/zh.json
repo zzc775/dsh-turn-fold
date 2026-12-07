@@ -1,0 +1,66 @@
+{
+  "name": "TurnFold",
+  "description": "按请求折叠轮次成本，折叠位置位于当前生效的压缩器之后。",
+  "settings": {
+    "title": "TurnFold",
+    "enabled": {
+      "label": "启用折叠",
+      "description": "把已完成的对话链封成原文归档片段，每个请求计算一次。"
+    },
+    "placement": {
+      "label": "折叠位点",
+      "description": "自动会选当前压缩器管线的末端；bili 活跃时强制走 egress。",
+      "options": {
+        "auto": "自动",
+        "stream": "stream（llm/stream）",
+        "egress": "egress（bili egressTransforms）",
+        "off": "关闭"
+      }
+    },
+    "keepRecentUnits": {
+      "label": "保留近期轮次",
+      "description": "尾部原样保留的完整轮数，包含近期的加密推理回放状态。"
+    },
+    "foldCompletedReplay": {
+      "label": "归档旧推理回合",
+      "description": "仅允许的上游 origin：egress 归档旧回合可见原文，不再回放其加密推理状态；近期回合和本地原始会话保留。"
+    },
+    "replayUpstreamOrigins": {
+      "label": "允许归档回放的上游地址",
+      "description": "HTTP(S) origin 白名单，不含路径、凭据、查询或片段；默认空列表不归档加密推理。"
+    },
+    "overhead": {
+      "label": "允许的体积膨胀",
+      "description": "折叠后请求体积增长超过该比例即放弃折叠。"
+    },
+    "retryOnLimitError": {
+      "label": "轮次限制后重试",
+      "description": "仅 stream 位点：遇到轮次限制错误时加深折叠后重试。"
+    },
+    "maxLimitRetries": {
+      "label": "重试次数",
+      "description": "同一请求在轮次限制错误后的额外尝试次数。"
+    },
+    "diagnostics": {
+      "label": "保留诊断",
+      "description": "最多 40 条内存记录，只含计数与枚举，绝不含正文。"
+    }
+  },
+  "status": {
+    "title": "TurnFold 状态",
+    "placement": "折叠位点",
+    "reason": "判定原因",
+    "internal": "内置压缩器",
+    "bili": "billion-context",
+    "registered": "egress 已注册",
+    "counts": "已记录事件",
+    "none": "暂无事件",
+    "loading": "正在读取状态…",
+    "unavailable": "状态不可用：请检查插件是否已启用及状态路由是否可达。",
+    "registration": "egress 注册",
+    "registrationCode": "注册代码",
+    "unknown": "未探测",
+    "enabled": "是",
+    "disabled": "否"
+  }
+}
