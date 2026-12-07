@@ -178,14 +178,14 @@ diagnostics: true
 ## 开发
 
 ~~~sh
-npm install --ignore-scripts
+npm ci --ignore-scripts
 npm run build
 npm run check
 npm test
 npm pack --ignore-scripts
 ~~~
 
-`@deepseek-ai/schemastery` 是 peer dependency，运行时由 DSH 提供。常规开发使用 `npm install --ignore-scripts` 安装依赖；若要复用本机已有依赖，可显式执行 `node scripts/link-peer.mjs <schemastery包目录>` 或设置 `TURNFOLD_SCHEMASTERY_PATH`。脚本不自动扫描 profile，也不会覆盖已安装的 peer。不要提交生成的 `node_modules`。
+`@deepseek-ai/schemastery` 是 peer dependency，运行时由 DSH 提供。常规开发使用 `npm ci --ignore-scripts` 按锁文件安装依赖；若要复用本机已有依赖，可显式执行 `node scripts/link-peer.mjs <schemastery包目录>` 或设置 `TURNFOLD_SCHEMASTERY_PATH`。脚本不自动扫描 profile，也不会覆盖已安装的 peer。不要提交生成的 `node_modules`。
 
 `npm test` 使用 Node 内置测试运行器。单元与合成数据测试覆盖协议保护、工具配对、字节守卫、origin 隔离、开关同步、所有权、重载失败及并发配置写入。真实宿主集成测试默认跳过，不扫描或启动本机 DSH；仅在显式设置 `TURNFOLD_DSH_EXECUTABLE` 指向用户自己的 DSH 可执行文件时运行。不能把跳过解释为已通过。
 

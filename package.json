@@ -42,7 +42,7 @@
   ],
   "scripts": {
     "build": "node scripts/bundle-egress.mjs",
-    "test": "node --test --test-isolation=none \"test/*.test.mjs\"",
+    "test": "node --test --experimental-test-isolation=none \"test/*.test.mjs\"",
     "check": "node scripts/check.mjs"
   },
   "peerDependencies": {
